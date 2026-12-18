@@ -238,52 +238,100 @@ p{margin:0 0 12px;max-width:70ch}
 <!-- SCREENSHOTS -->
 <section class="page" id="screenshots">
 <style>
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
 .gal.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.gal.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.gal,.gal.three{grid-template-columns:1fr}}
 .gal figcaption{font-size:14px;margin-top:6px}
 .gal figcaption b{display:block}
+.gal video{width:100%;display:block;border:2px solid #000;background:#000;aspect-ratio:16/9}
+.gal .full{grid-column:1/-1}
 .wide img{aspect-ratio:auto;object-fit:contain}
+.sound{display:inline-block;background:#ffe066;border:1px solid #000;padding:0 6px;font-size:13px;font-weight:bold}
+.shaders{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.shaders{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #lbx{border:2px solid #000;padding:0;background:#000;max-width:96vw;max-height:92vh}
 #lbx img{display:block;max-width:96vw;max-height:86vh}
 #lbx p{margin:0;padding:6px 10px;background:var(--win);font-size:14px;max-width:none;display:flex;justify-content:space-between;gap:10px}
 #lbx::backdrop{background:rgba(0,0,0,.75)}
 </style>
 <div class="win"><div class="tb"><i></i><span>Screenshots</span><i></i></div><div class="wb">
-<h2>See it in action</h2>
-<p>Every picture here was taken from Archimedes&#8217; Box itself, playing the original game discs. The games are shown in fullscreen with the Acorn A3010 bezel that comes with the program. Click any picture to see it full size.</p>
+<h2>The features, in action</h2>
+<p>Every picture and clip on this page was captured from Archimedes&#8217; Box itself, playing the original game discs fullscreen with the Acorn A3010 bezel that comes with the program. Click a picture to see it full size. The clips have sound <span class="sound">&#128266; turn it on</span>.</p>
 </div></div>
 
-<div class="win"><div class="tb"><i></i><span>Playing</span><i></i></div><div class="wb">
+<div class="win"><div class="tb"><i></i><span>Games start by themselves</span><i></i></div><div class="wb">
+<p>Pick a game and Archimedes&#8217; Box boots the right machine, gets past the RISC OS desktop and starts the game for you, just as you would have done by hand in 1992. There&#8217;s nothing to click and nothing to set up, and your controller is ready from the first second.</p>
 <div class="gal">
-<figure><a href="shots/etype-race.jpg" class="lb"><img src="shots/etype-race-small.jpg" loading="lazy" alt="E-Type: the Jaguar on a mountain road, in the A3010 bezel"></a><figcaption><b>E-Type</b>Racing a Jaguar through the mountains. The left stick steers and RT accelerates, as set by the game&#8217;s own layout.</figcaption></figure>
-<figure><a href="shots/zarch.jpg" class="lb"><img src="shots/zarch-small.jpg" loading="lazy" alt="Zarch: the lander firing over a shaded 3D landscape, in the A3010 bezel"></a><figcaption><b>Zarch</b>David Braben&#8217;s 1987 classic, flown with the stick, which works the game&#8217;s mouse controls.</figcaption></figure>
-<figure><a href="shots/etype-race2.jpg" class="lb"><img src="shots/etype-race2-small.jpg" loading="lazy" alt="E-Type: the car overtaking on a straight road"></a><figcaption><b>E-Type</b>Overtaking on a long straight, with the dashboard below.</figcaption></figure>
-<figure><a href="shots/zarch2.jpg" class="lb"><img src="shots/zarch2-small.jpg" loading="lazy" alt="Zarch: the lander above trees and buildings"></a><figcaption><b>Zarch</b>The lander over a landscape of trees and buildings.</figcaption></figure>
-<figure><a href="shots/speedball-title.jpg" class="lb"><img src="shots/speedball-title-small.jpg" loading="lazy" alt="Speedball 2: Brutal Deluxe title screen, in the A3010 bezel"></a><figcaption><b>Speedball 2</b>The Bitmap Brothers&#8217; future sport, converted by Krisalis, at its title screen.</figcaption></figure>
-<figure><a href="shots/speedball-menu.jpg" class="lb"><img src="shots/speedball-menu-small.jpg" loading="lazy" alt="Speedball 2 game selection menu"></a><figcaption><b>Speedball 2</b>The game&#8217;s own menu, worked with the d-pad and A.</figcaption></figure>
+<figure><a href="shots/etype-race.jpg" class="lb"><img src="shots/etype-race-small.jpg" loading="lazy" alt="E-Type: the Jaguar on a mountain road, in the A3010 bezel"></a><figcaption><b>Straight into the race</b>E-Type, two discs, playing with a controller: the left stick steers and RT accelerates.</figcaption></figure>
+<figure><a href="shots/zarch.jpg" class="lb"><img src="shots/zarch-small.jpg" loading="lazy" alt="Zarch: the lander firing over a shaded 3D landscape, in the A3010 bezel"></a><figcaption><b>Straight into the game</b>Zarch, flown with the stick, which drives the mouse the game expects.</figcaption></figure>
+<figure><a href="shots/speedball-arena.jpg" class="lb"><img src="shots/speedball-arena-small.jpg" loading="lazy" alt="The Speedball 2 intro in the arena"></a><figcaption><b>No desktop to click through</b>Speedball 2 goes straight into its own intro.</figcaption></figure>
+<figure><a href="shots/speedball-menu.jpg" class="lb"><img src="shots/speedball-menu-small.jpg" loading="lazy" alt="Speedball 2 game selection menu"></a><figcaption><b>The game&#8217;s own menus work too</b>The d-pad and A work Speedball 2&#8217;s menu, because its layout says so.</figcaption></figure>
+</div></div></div>
+
+<div class="win"><div class="tb"><i></i><span>A bezel with a working disc light</span><i></i></div><div class="wb">
+<p>Turn on a bezel and the game sits inside a real machine. The Acorn A3010 bezel that comes with the program reacts like the real one: its <b>DISK light glows amber whenever the disc drive is running</b>, following the same signal the real drive used. You can also hear the drive: <b>disc drive sounds</b> recorded from a real 3.5&#8221; drive play as the head seeks and reads, so you can hear a game loading the way you used to.</p><p>Bezels are plain 16:9 PNG pictures with a see-through middle, so you can drop in your own. Give one a small settings file and its disc light works too.</p>
+<div class="gal">
+<figure class="vid"><video controls playsinline preload="none" poster="shots/disc-light-poster.jpg" aria-label="A clip of the bezel&#8217;s DISK light glowing amber while Zarch loads, with disc drive sounds"><source src="shots/disc-light.mp4" type="video/mp4"></video><figcaption><b>Loading Zarch at real speed</b>The DISK light glows while the drive runs, and you can hear the drive. <span class="sound">&#128266; sound</span></figcaption></figure>
+<figure><a href="shots/disc-light.jpg" class="lb"><img src="shots/disc-light.jpg" loading="lazy" alt="The A3010 bezel&#8217;s POWER and DISK lights, with DISK lit amber on the left and off on the right"></a><figcaption><b>On and off</b>While the drive is reading (left) and once it stops (right).</figcaption></figure>
+</div></div></div>
+
+<div class="win"><div class="tb"><i></i><span>Save states</span><i></i></div><div class="wb">
+<p>Save the whole machine at any moment from the in-game menu, then carry on from exactly that point later, even after closing the program. Each game has <b>four slots</b>, the menu shows when each was saved, and the disc that was in the drive goes back in too.</p>
+<div class="gal">
+<div class="full"><figure class="vid"><video controls playsinline preload="none" poster="shots/savestate-poster.jpg" aria-label="A clip of saving a state in Zarch, playing on, and loading it again"><source src="shots/savestate.mp4" type="video/mp4"></video><figcaption><b>Save, play on, load</b>Zarch is saved to slot 1, the game carries on, then slot 1 is loaded and play jumps straight back. <span class="sound">&#128266; sound</span></figcaption></figure></div>
+<figure><a href="shots/savestate-menu.jpg" class="lb"><img src="shots/savestate-menu-small.jpg" loading="lazy" alt="The in-game menu with Save state, slot 1, chosen"></a><figcaption><b>Save state</b>Left and Right choose the slot.</figcaption></figure>
+<figure><a href="shots/savestate-loaded.jpg" class="lb"><img src="shots/savestate-loaded-small.jpg" loading="lazy" alt="Zarch just after loading slot 1, with the note Loaded slot 1"></a><figcaption><b>Loaded slot 1</b>Back to the moment it was saved, with a note at the top left to say so.</figcaption></figure>
+</div></div></div>
+
+<div class="win"><div class="tb"><i></i><span>Rewind</span><i></i></div><div class="wb">
+<p>Crashed? Hold <b>Select + LB</b> on the controller, or <kbd>Ctrl</kbd>+<kbd>Home</kbd>, and the game runs backwards, about six seconds for every second you hold, up to the last 30 seconds. Let go and play carries on from there. A note at the top left counts down how much is left.</p>
+<div class="gal">
+<div class="full"><figure class="vid"><video controls playsinline preload="none" poster="shots/rewind-poster.jpg" aria-label="A clip of E-Type rewinding: the road runs backwards and the race clock goes back from 1:27 to 1:50"><source src="shots/rewind.mp4" type="video/mp4"></video><figcaption><b>Rewinding E-Type</b>Watch the clock: it goes from 1:27 back to 1:50 as the road runs backwards, then the race carries on. <span class="sound">&#128266; sound</span></figcaption></figure></div>
+</div></div></div>
+
+<div class="win"><div class="tb"><i></i><span>Discs change themselves</span><i></i></div><div class="wb">
+<p>Games on several discs are kept together as a set. When a game asks for its next disc, it goes in for you, and you can always change discs yourself from the in-game menu. A blank save disc is there too, for games that save to a separate disc.</p>
+<div class="gal">
+<figure><a href="shots/menu-disc.jpg" class="lb"><img src="shots/menu-disc-small.jpg" loading="lazy" alt="The disc drive part of the in-game menu, listing both E-Type discs"></a><figcaption><b>Every disc of the set</b>Both E-Type discs and a blank save disc, ready to go in.</figcaption></figure>
+<figure><a href="shots/disc-swap.jpg" class="lb"><img src="shots/disc-swap-small.jpg" loading="lazy" alt="E-Type with the note Disc 2 of 2 is in the drive at the top left"></a><figcaption><b>A note when it changes</b>&#8220;Disc 2 of 2 is in the drive&#8221;, at the top left.</figcaption></figure>
+</div></div></div>
+
+<div class="win"><div class="tb"><i></i><span>Fast loading</span><i></i></div><div class="wb">
+<p>Floppy loading can run at full speed while a game loads, then drop back to normal speed for play, so you aren&#8217;t left waiting. You can choose this for each game: always, only while the game starts, or never (to hear and see it load at real speed, as above).</p>
+<div class="gal">
+<figure><a href="shots/etype-start.jpg" class="lb"><img src="shots/etype-start-small.jpg" loading="lazy" alt="The start of an E-Type race with the note Loading from floppy disc, sped up"></a><figcaption><b>&#8220;Loading from floppy disc, sped up&#8221;</b>The note at the bottom of the screen shows while loading is sped up.</figcaption></figure>
+</div></div></div>
+
+<div class="win"><div class="tb"><i></i><span>A controller layout for every game</span><i></i></div><div class="wb">
+<p>Every game in the database comes with a layout worked out from its manual, help file or code, and the game tells you which one is in use when it starts. You can see and change what every button does from the in-game menu.</p>
+<div class="gal">
+<figure><a href="shots/layout-note.jpg" class="lb"><img src="shots/layout-note-small.jpg" loading="lazy" alt="Zarch starting, with the note Controls: Zarch layout from the game database"></a><figcaption><b>The layout, named as the game starts</b>&#8220;Controls: Zarch layout from the game database&#8221;.</figcaption></figure>
+<figure><a href="shots/menu-controls.jpg" class="lb"><img src="shots/menu-controls-small.jpg" loading="lazy" alt="The Controls part of the in-game menu"></a><figcaption><b>Change it while you play</b>Which stick works the mouse, how fast, and what each button does.</figcaption></figure>
+</div></div></div>
+
+<div class="win"><div class="tb"><i></i><span>The in-game menu</span><i></i></div><div class="wb">
+<p>Press the Guide button, or <kbd>Ctrl</kbd>+<kbd>End</kbd>, at any time. The game pauses and the menu opens over it, styled like a RISC OS window. It works with a controller or the keyboard.</p>
+<div class="gal">
+<figure><a href="shots/menu.jpg" class="lb"><img src="shots/menu-small.jpg" loading="lazy" alt="The in-game menu over the E-Type title screen"></a><figcaption><b>Everything in one place</b>Discs, the on-screen keyboard, controls, picture, fast loading, save states, the game&#8217;s instructions, reset and quit.</figcaption></figure>
+<figure><a href="shots/menu-about.jpg" class="lb"><img src="shots/menu-about-small.jpg" loading="lazy" alt="The About this copy part of the in-game menu"></a><figcaption><b>About this copy</b>Which disc you&#8217;re playing, which published lists it&#8217;s in, and whether it&#8217;s a good dump.</figcaption></figure>
 </div></div></div>
 
 <div class="win"><div class="tb"><i></i><span>The library</span><i></i></div><div class="wb">
-<div class="gal"><figure class="wide" style="grid-column:1/-1"><a href="shots/library-zarch.jpg" class="lb"><img src="shots/library-zarch.jpg" loading="lazy" alt="The Archimedes&#8217; Box library with Zarch chosen: the list of games, and Zarch&#8217;s picture and details on the right"></a><figcaption><b>Your games, sorted and checked</b>Point the library at a folder and every game in it appears, recognised by its checksum. The status column shows how each one ran when it was tested. The chosen game shows a picture from your last session, how it&#8217;s controlled, and which copy of it will be played.</figcaption></figure></div>
-</div></div>
-
-<div class="win"><div class="tb"><i></i><span>The in-game menu</span><i></i></div><div class="wb">
-<p>Press the Guide button, or <kbd>Ctrl</kbd>+<kbd>End</kbd>, at any time. The game pauses and the menu opens over it. It works with a controller or the keyboard.</p>
+<p>Point the library at your games folder and every game in it appears, recognised by its checksum, sorted into games, demos, applications and more. The status column shows how each game ran when it was tested. The chosen game shows a picture from your last session, how it&#8217;s controlled, and which of your copies will be played.</p>
 <div class="gal">
-<figure><a href="shots/menu.jpg" class="lb"><img src="shots/menu-small.jpg" loading="lazy" alt="The in-game menu over the E-Type title screen"></a><figcaption><b>Everything in one place</b>Change discs, use the on-screen keyboard, switch controls or picture, use save states, read the instructions and more.</figcaption></figure>
-<figure><a href="shots/menu-controls.jpg" class="lb"><img src="shots/menu-controls-small.jpg" loading="lazy" alt="The Controls part of the in-game menu"></a><figcaption><b>Controls</b>See what each button does for this game, and change it if you want.</figcaption></figure>
-<figure><a href="shots/menu-about.jpg" class="lb"><img src="shots/menu-about-small.jpg" loading="lazy" alt="The About this copy part of the in-game menu"></a><figcaption><b>About this copy</b>Which disc you&#8217;re playing, which published lists it&#8217;s in, and whether it&#8217;s a good dump.</figcaption></figure>
-<figure><a href="shots/menu-disc.jpg" class="lb"><img src="shots/menu-disc-small.jpg" loading="lazy" alt="The disc drive part of the in-game menu, listing both E-Type discs"></a><figcaption><b>The disc drive</b>Every disc of the set, plus a blank save disc, ready to go in.</figcaption></figure>
+<figure class="wide full"><a href="shots/library-zarch.jpg" class="lb"><img src="shots/library-zarch.jpg" loading="lazy" alt="The Archimedes&#8217; Box library with Zarch chosen: the list of games, and Zarch&#8217;s picture and details on the right"></a><figcaption><b>Your games, sorted and checked</b>Zarch chosen: a good dump, its layout tested, and a picture from the last time it was played.</figcaption></figure>
 </div></div></div>
 
-<div class="win"><div class="tb"><i></i><span>Little things that help</span><i></i></div><div class="wb">
-<div class="gal">
-<figure><a href="shots/disc-swap.jpg" class="lb"><img src="shots/disc-swap-small.jpg" loading="lazy" alt="E-Type options screen with the note Disc 2 of 2 is in the drive at the top left"></a><figcaption><b>Discs go in for you</b>Once E-Type&#8217;s track disc is in, the note at the top left confirms it: &#8220;Disc 2 of 2 is in the drive&#8221;.</figcaption></figure>
-<figure><a href="shots/etype-start.jpg" class="lb"><img src="shots/etype-start-small.jpg" loading="lazy" alt="The start of an E-Type race with the note Loading from floppy disc, sped up"></a><figcaption><b>Fast loading</b>Floppy loading runs at full speed while the game loads, then drops back to normal speed for play.</figcaption></figure>
-<figure><a href="shots/speedball-arena.jpg" class="lb"><img src="shots/speedball-arena-small.jpg" loading="lazy" alt="The Speedball 2 intro in the arena"></a><figcaption><b>Games start by themselves</b>No desktop and no clicking: Speedball 2 goes straight into its own intro.</figcaption></figure>
+<div class="win"><div class="tb"><i></i><span>CRT shaders</span><i></i></div><div class="wb">
+<p>For the look of a monitor from the time, Archimedes&#8217; Box comes with CRT shaders. Choose one in the library or the in-game menu, or with <code>--shader</code> from a front end. You can also add RetroArch slang presets of your own. Shaders need OpenGL 3.3 graphics, which almost every PC has. Screenshots of each are coming soon.</p>
+<div class="gal shaders">
+<div class="well"><h3>Archimedes CRT</h3><p>The recommended look: an Acorn colour monitor of the time, with clear scanlines and a light shadow mask (crt-guest-advanced).</p></div>
+<div class="well"><h3>Archimedes CRT (curved)</h3><p>The same look, with a curved screen and rounded corners.</p></div>
+<div class="well"><h3>CRT Beam</h3><p>A rich CRT look with glow and bloom, followed by Blur Busters&#8217; CRT beam simulator, which is made for 120Hz or faster screens.</p></div>
+<div class="well"><h3>Simple CRT (fast)</h3><p>Scanlines and a light mask (crt-geom), for slower PCs or built-in graphics.</p></div>
 </div></div></div>
+
 <div class="dl" style="margin:24px 0"><a class="btn go" href="https://github.com/SimplyAustinYT/ArchimedesBox/releases/latest/download/ArchimedesBox-windows-x64.zip">Download for Windows</a><a class="btn" href="https://github.com/SimplyAustinYT/ArchimedesBox/releases/latest/download/ArchimedesBox-linux-x64.tar.gz">Linux</a><a class="btn" href="#features">All the features</a></div>
 <dialog id="lbx"><img alt=""><p><span id="lbxcap"></span><button class="btn" id="lbxclose">Close</button></p></dialog>
 </section>
