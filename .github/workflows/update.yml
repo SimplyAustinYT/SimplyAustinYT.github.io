@@ -12,4 +12,4 @@ jobs:
         env: {YT_API_KEY: '${{ secrets.YT_API_KEY }}'}
       - run: |
           git config user.name "site-bot"; git config user.email "site-bot@users.noreply.github.com"
-          for f in stats.json videos.json gamedb.json archimedes/games.json; do [ -f "$f" ] && git add "$f"; done; git commit -m "Update stats and videos" && git push || echo "No changes"
+          for f in stats.json videos.json gamedb.json; do [ -f "$f" ] && git add "$f"; done; git commit -m "Update stats and videos" && git push || echo "No changes"

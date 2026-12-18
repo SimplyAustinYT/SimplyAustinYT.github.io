@@ -129,7 +129,7 @@ background-image:radial-gradient(circle,light-dark(rgba(255,16,16,.13),rgba(255,
 </section>
 
 <section class="bento" id="home-projects" style="margin-top:14px" aria-label="Projects">
-<a class="t proj" href="/archimedes/">
+<a class="t proj" href="https://archimedesbox.com/">
 <span class="arrow">↗</span>
 <svg class="logo" role="img" aria-label="The Archimedes' Box logo" xmlns="http://www.w3.org/2000/svg" viewBox="-0.2 -0.2 12.4 12.4">
 <g stroke="#1B2430" stroke-width="0.18" stroke-linejoin="round">
@@ -259,7 +259,7 @@ background-image:radial-gradient(circle,light-dark(rgba(255,16,16,.13),rgba(255,
 </style>
 <div class="pj">
 <div class="t head"><span class="lbl">Things I've made</span><div><h1>Projects</h1><p style="margin-top:10px;max-width:60ch">Free tools that make gaming simpler. All open source, all yours to use.</p></div></div>
-<a class="t proj ab" href="/archimedes/"><span class="arrow">↗</span><svg class="logo" role="img" aria-label="The Archimedes' Box logo" xmlns="http://www.w3.org/2000/svg" viewBox="-0.2 -0.2 12.4 12.4">
+<a class="t proj ab" href="https://archimedesbox.com/"><span class="arrow">↗</span><svg class="logo" role="img" aria-label="The Archimedes' Box logo" xmlns="http://www.w3.org/2000/svg" viewBox="-0.2 -0.2 12.4 12.4">
 <g stroke="#1B2430" stroke-width="0.18" stroke-linejoin="round">
 <polygon points="12,0 10,2 12,12" fill="#C8553D"/>
 <polygon points="10,2 8,4 12,12" fill="#F2A541"/>
@@ -453,7 +453,7 @@ const MS='Microsoft',GROUPS=[
 ['Dolphin','GameCube and Wii.','https://dolphin-emu.org/download/','Dolphin'],
 ['xemu','The original Xbox.','https://xemu.app/','xemu'],
 ['MAME','Arcade machines, and a lot of old computers too.','https://www.mamedev.org/release.html','MAMEdev'],
-['Archimedes\' Box','Acorn Archimedes games, ready to play. My own.','/archimedes/','Simply Austin']]],
+['Archimedes\' Box','Acorn Archimedes games, ready to play. My own.','https://archimedesbox.com/','Simply Austin']]],
 ['Front ends','Make your collection look amazing and launch everything from one place.','fe',[
 ['LaunchBox & Big Box','The big one for Windows, with a TV mode in Big Box.','https://www.launchbox-app.com/download','LaunchBox'],
 ['HyperSpin','The classic arcade-cabinet front end with spinning wheels and themes.','https://hyperspin-fe.com/','HyperSpin'],
@@ -497,7 +497,7 @@ const SYS=[
 ['xbox','Original Xbox','2001','xemu','https://xemu.app/',[['xemu\'s free hard disk image','https://xemu.app/docs/required-files']],['The MCPX boot ROM and BIOS, copied from your own Xbox'],['vc','gpu'],'xemu'],
 ['retro','NES, SNES, Mega Drive & more','1983','RetroArch','https://www.retroarch.com/?page=platforms',[],['Most cartridge systems need nothing else. A few cores need a BIOS from the console itself'],['vc','dx'],'RetroArch'],
 ['arcade','Arcade','1980','MAME','https://www.mamedev.org/release.html',[],['ROM sets for boards you own, matched to your MAME version'],['vc'],'MAME'],
-['arc','Acorn Archimedes','1987','Archimedes\' Box','/archimedes/',[],['A RISC OS ROM you own (RISC OS 3.11)'],['vc'],'Archimedes']];
+['arc','Acorn Archimedes','1987','Archimedes\' Box','https://archimedesbox.com/',[],['A RISC OS ROM you own (RISC OS 3.11)'],['vc'],'Archimedes']];
 let pick='';
 $('sys').innerHTML=SYS.map(s=>`<button data-s="${s[0]}" aria-pressed="false"><b>${esc(s[1])}</b><span>${s[2]} · ${esc(s[3])}</span></button>`).join('');
 function drawPlan(){const s=SYS.find(x=>x[0]==pick);if(!s){$('plan').innerHTML='';return}

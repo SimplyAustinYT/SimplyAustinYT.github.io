@@ -24,16 +24,3 @@ json.dump({
     'pads': sum(g.get('status') in ('tested', 'from-manual', 'from-reference') for g in games),
     'updated': now}, open('gamedb.json', 'w'))
 
-# Archimedes' Box site: the compatibility list (archimedes/games.json)
-def run_state(g):
-    w = g.get('works')
-    return w if w in ('plays', 'starts', 'problems') else 'untested'
-def pad_state(g):
-    s = g.get('status')
-    return 'confirmed' if s == 'tested' else 'worked' if s in ('from-manual', 'from-reference') else 'unchecked'
-rows = [dict(t=g.get('title', g['id']), y=g.get('year') or '', p=g.get('publisher') or '', k=1 if g['category'] == 'game-demo' else 0,
-             r=run_state(g), c=pad_state(g), n=g.get('notes', '')[:600]) for g in games]
-rows.sort(key=lambda r: r['t'].lower())
-for i, r in enumerate(rows):
-    r['i'] = i
-json.dump(rows, open('archimedes/games.json', 'w'), ensure_ascii=False, separators=(',', ':'))
