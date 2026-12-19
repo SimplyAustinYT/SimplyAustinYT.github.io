@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Daily job: writes stats.json (subscribers, views, videos) and videos.json
-(latest uploads) for the site. Needs a free YouTube Data API key in the
+"""Hourly job: writes stats.json (subscribers, views, videos), videos.json
+(latest uploads) and live.json (a stream on now) for the site. Needs a free YouTube Data API key in the
 YT_API_KEY secret for the stats; the uploads come from the public RSS feed."""
 import json, os, urllib.request, xml.etree.ElementTree as ET, datetime
 CH = 'UCb4RFFBZEztOW77onViqoDA'  # @SimplyAustins
@@ -14,6 +14,22 @@ ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/sche
 feed = ET.fromstring(get(f'https://www.youtube.com/feeds/videos.xml?channel_id={CH}'))
 vids = [{'id': e.find('yt:videoId', ns).text, 'title': e.find('a:title', ns).text} for e in feed.findall('a:entry', ns)][:6]
 json.dump(vids, open('videos.json', 'w'), ensure_ascii=False)
+
+# live.json: whether a stream is on now, for the "Live now" badge. A live
+# stream shows up in the uploads feed; liveStreamingDetails (1 quota unit)
+# says it has started and not ended.
+live = {'live': False, 'updated': now}
+if key:
+    try:
+        ids = ','.join(e.find('yt:videoId', ns).text for e in feed.findall('a:entry', ns)[:15])
+        for v in json.loads(get(f'https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id={ids}&key={key}')).get('items', []):
+            d = v.get('liveStreamingDetails') or {}
+            if d.get('actualStartTime') and not d.get('actualEndTime'):
+                live = {'live': True, 'url': 'https://www.youtube.com/watch?v=' + v['id'], 'updated': now}
+                break
+    except Exception as e:
+        print('live check skipped:', e)
+json.dump(live, open('live.json', 'w'))
 
 # Archimedes games database: counts for the open data and project tiles
 db = json.loads(get('https://github.com/SimplyAustinYT/archimedes-gamedb/releases/latest/download/archimedes-games.json'))
