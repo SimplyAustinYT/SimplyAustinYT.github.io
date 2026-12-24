@@ -2,9 +2,16 @@
 """Hourly job: writes stats.json (subscribers, views, videos), videos.json
 (latest uploads) and live.json (a stream on now) for the site. Needs a free YouTube Data API key in the
 YT_API_KEY secret for the stats; the uploads come from the public RSS feed."""
-import json, os, urllib.request, xml.etree.ElementTree as ET, datetime
+import json, os, time, urllib.request, xml.etree.ElementTree as ET, datetime
 CH = 'UCb4RFFBZEztOW77onViqoDA'  # @SimplyAustins
-def get(u): return urllib.request.urlopen(u, timeout=30).read()
+def get(u, tries=5):
+    """YouTube's feed sometimes answers 503 for a moment: wait and ask again before giving up."""
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(u, timeout=30).read()
+        except Exception:
+            if i == tries - 1: raise
+            time.sleep(15 * (i + 1))
 now = datetime.datetime.now(datetime.timezone.utc).isoformat()
 key = os.environ.get('YT_API_KEY')
 if key:
